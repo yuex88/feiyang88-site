@@ -1,117 +1,43 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>飞扬 · feiyang88.cv</title>
-<meta name="description" content="飞扬的个人主页：AI 工具、科普视频、加密市场观察。">
+<title>2048 小游戏</title>
 <style>
-:root{--bg:#0b0e13;--card:#141a22;--line:#232c38;--text:#e8edf3;--muted:#93a1b3;--accent:#f0b90b}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding:64px 24px 48px}
-.mark{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#f0b90b,#e08a00);display:grid;place-items:center;font-size:30px;font-weight:700;color:#14100a}
-h1{font-size:40px;margin:24px 0 6px;letter-spacing:.02em}
-.sub{color:var(--muted);font-size:17px}
-.domain{color:var(--accent);font-weight:600}
-section{margin-top:44px}
-h2{font-size:15px;color:var(--muted);letter-spacing:.18em;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card b{font-size:18px;display:block;margin-bottom:6px}
-.card p{color:var(--muted);font-size:14px}
-.card a{color:var(--accent);text-decoration:none;font-size:14px}
-ul{list-style:none}
-li{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
-li span{color:var(--muted);font-size:14px;text-align:right}
-footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;display:flex;flex-direction:column;align-items:center;padding:20px 12px;touch-action:none}
+h1{color:#d4af37;margin:6px 0;font-size:26px}.sub{color:#999;font-size:13px;margin-bottom:14px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}.score{background:#222;border:1px solid #333;border-radius:10px;padding:6px 16px;text-align:center}.score b{display:block;font-size:20px;color:#d4af37}.score span{font-size:11px;color:#999}
+button{background:#d4af37;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1c1c1c;padding:8px;border-radius:14px;width:min(92vw,420px);aspect-ratio:1}
+.cell{background:#262626;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(18px,6vw,30px);color:#eee}
+.c2{background:#3a3a2e}.c4{background:#4a4226}.c8{background:#8a6d1f}.c16{background:#a87b1e}.c32{background:#c07a1a}.c64{background:#d2691e}.c128{background:#b8860b}.c256{background:#cd853f}.c512{background:#daa520}.c1024{background:#ffd700;color:#111}.c2048{background:#ffe873;color:#111}
+#msg{height:24px;color:#d4af37;margin-top:12px;font-weight:600}.tip{color:#777;font-size:12px;margin-top:4px}
 
 /* 手机/PC 自适配 */
-*{box-sizing:border-box}img{max-width:100%}
-@media(min-width:900px){main{max-width:860px}h1{font-size:34px}.ev{padding:16px}}
-@media(max-width:480px){body{padding:18px 10px}h1{font-size:24px}.ev{gap:10px;padding:10px}}
-@media(max-width:360px){.ev{flex-direction:column}.ev img,.ph{width:100%;height:140px;flex-basis:auto}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="mark">飞</div>
-  <h1>飞扬</h1>
-  <p class="sub">在长沙，折腾 AI 和互联网。<span class="domain">feiyang88.cv</span> 是我的小站。</p>
-
-  <section>
-    <h2>我在做的事</h2>
-    <div class="grid">
-      <div class="card"><b>AI大玩家</b><p>微信公众号，聊 AI 工具、Agent 和真实玩法，不吹不黑。</p></div>
-      <div class="card"><b>格物 · 科普</b><p>一两分钟讲清一个生活里的科学原理，头条和 B 站更新。</p></div>
-      <div class="card"><b>凉城以北夜未央</b><p>视频号，每日一本书的读书视频。</p></div>
-      <div class="card"><b>YUEX</b><p>自己搭的加密行情与交易观察站，数据实时跳动。</p><a href="https://yuex88.github.io/">打开 YUEX →</a></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>近况</h2>
-    <ul>
-      <li>这个域名开通了 <span>2026-12-16</span></li>
-      <li>公众号恢复更新，贴图 + 长文每日两档 <span>进行中</span></li>
-      <li>科普视频多品类试水，按数据决定方向 <span>进行中</span></li>
-    </ul>
-  </section>
-
-  <footer>© 2026 飞扬 · feiyang88.cv</footer>
-</div>
-
+@media(min-width:900px){#board{width:min(60vh,520px)}h1{font-size:32px}}
+@media(max-width:480px){body{padding:14px 8px}#board{width:min(96vw,420px);gap:6px;padding:6px}.bar{flex-wrap:wrap;justify-content:center}}
+</style></head><body>
+<h1>2048</h1>
+<div class="bar"><div class="score"><span>分数</span><b id="score">0</b></div><div class="score"><span>最高</span><b id="best">0</b></div><button onclick="init()">新游戏</button></div>
+<div id="board"></div><div id="msg"></div>
+<div class="tip">电脑：方向键 / WASD　手机：滑动屏幕</div>
 <script>
-/* 自适配：协议 + 备用域名（只用 feiyang.loc.cc / feiyang88.cv） */
-(function(){
-  var hosts=['feiyang.loc.cc','feiyang88.cv'];
-  var here=location.hostname;
-  if(hosts.indexOf(here)<0) return;
-  var other=hosts[1-hosts.indexOf(here)];
-  // 页面等价路径映射：两域名互为镜像
-  var map={'/':'/history.html','/index.html':'/history.html','/test.html':'/game.html','/history.html':'/','/game.html':'/test.html'};
-  var path=location.pathname;
-  var altPath=map[path]||path;
-  // 备用入口按钮
-  function addBtn(){
-    if(document.getElementById('altBtn'))return;
-    var a=document.createElement('a');a.id='altBtn';
-    a.textContent='打不开？切换备用域名';
-    a.href='http://'+other+altPath;
-    a.style.cssText='position:fixed;right:12px;bottom:12px;z-index:99;background:#d4af37;color:#111;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.45)';
-    document.body.appendChild(a);
-  }
-  if(document.body)addBtn();else addEventListener('DOMContentLoaded',addBtn);
-  function probe(url,ms){
-    return new Promise(function(res){
-      var c=('AbortController' in window)?new AbortController():null;
-      var t=setTimeout(function(){if(c)c.abort();res(false)},ms||2500);
-      fetch(url,{method:'GET',mode:'no-cors',cache:'no-store',signal:c?c.signal:undefined})
-        .then(function(){clearTimeout(t);res(true)})
-        .catch(function(){clearTimeout(t);res(false)});
-    });
-  }
-  // http -> https 自动分配：证书可用才升级，不可用留在 http（不硬跳，避免打不开）
-  if(location.protocol==='http:'){
-    probe('https://'+here+path+'?__probe='+Date.now(),3000).then(function(ok){
-      if(ok)location.replace('https://'+here+path+location.search+location.hash);
-    });
-  }
-  // 主内容 8 秒没出来 -> 自动切备用域名（优先 https，探不通走 http）
-  setTimeout(function(){
-    var list=document.getElementById('list');
-    var stuck=list&&/加载中|加载失败/.test(list.textContent||'');
-    if(!stuck)return;
-    probe('https://'+other+altPath+'?__probe='+Date.now(),3000).then(function(ok){
-      location.replace((ok?'https://':'http://')+other+altPath);
-    });
-  },8000);
-  // https 下注册离线缓存，域名临时挂了也能打开已缓存页面
-  if(location.protocol==='https:'&&'serviceWorker' in navigator){
-    navigator.serviceWorker.register('/sw.js').catch(function(){});
-  }
-})();
+let g,score,best=+localStorage.getItem('best2048')||0;
+const B=document.getElementById('board');
+function init(){g=Array(16).fill(0);score=0;document.getElementById('msg').textContent='';add();add();draw()}
+function add(){let e=g.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+function draw(){B.innerHTML=g.map(v=>`<div class="cell ${v?'c'+Math.min(v,2048):''}">${v||''}</div>`).join('');
+document.getElementById('score').textContent=score;best=Math.max(best,score);localStorage.setItem('best2048',best);document.getElementById('best').textContent=best;
+if(g.includes(2048))document.getElementById('msg').textContent='🎉 达成 2048！可以继续冲更高';
+else if(!g.includes(0)&&![0,1,2,3].some(r=>[0,1,2].some(c=>g[r*4+c]==g[r*4+c+1]||g[c*4+r]==g[c*4+r+4])))document.getElementById('msg').textContent='游戏结束，点「新游戏」再来一局';}
+function slide(a){a=a.filter(v=>v);for(let i=0;i<a.length-1;i++)if(a[i]==a[i+1]){a[i]*=2;score+=a[i];a.splice(i+1,1)}while(a.length<4)a.push(0);return a}
+function move(dir){let old=g.join();let n=Array(16).fill(0);
+for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let idx=dir=='l'?i*4+j:dir=='r'?i*4+3-j:dir=='u'?j*4+i:(3-j)*4+i;line.push(g[idx])}
+line=slide(line);for(let j=0;j<4;j++){let idx=dir=='l'?i*4+j:dir=='r'?i*4+3-j:dir=='u'?j*4+i:(3-j)*4+i;n[idx]=line[j]}}
+g=n;if(g.join()!=old){add();draw()}}
+addEventListener('keydown',e=>{let k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'}[e.key];if(k){e.preventDefault();move(k)}});
+let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+init();
 </script>
-</body>
-</html>
+</body></html>
