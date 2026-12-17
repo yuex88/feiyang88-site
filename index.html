@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>飞扬 · feiyang88.cv</title>
 <meta name="description" content="飞扬的个人主页：AI 工具、科普视频、加密市场观察。">
 <style>
@@ -26,6 +26,12 @@ ul{list-style:none}
 li{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
 li span{color:var(--muted);font-size:14px;text-align:right}
 footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+
+/* 手机/PC 自适配 */
+*{box-sizing:border-box}img{max-width:100%}
+@media(min-width:900px){main{max-width:860px}h1{font-size:34px}.ev{padding:16px}}
+@media(max-width:480px){body{padding:18px 10px}h1{font-size:24px}.ev{gap:10px;padding:10px}}
+@media(max-width:360px){.ev{flex-direction:column}.ev img,.ph{width:100%;height:140px;flex-basis:auto}}
 </style>
 </head>
 <body>
@@ -55,5 +61,57 @@ footer{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid va
 
   <footer>© 2026 飞扬 · feiyang88.cv</footer>
 </div>
+
+<script>
+/* 自适配：协议 + 备用域名（只用 feiyang.loc.cc / feiyang88.cv） */
+(function(){
+  var hosts=['feiyang.loc.cc','feiyang88.cv'];
+  var here=location.hostname;
+  if(hosts.indexOf(here)<0) return;
+  var other=hosts[1-hosts.indexOf(here)];
+  // 页面等价路径映射：两域名互为镜像
+  var map={'/':'/history.html','/index.html':'/history.html','/test.html':'/game.html','/history.html':'/','/game.html':'/test.html'};
+  var path=location.pathname;
+  var altPath=map[path]||path;
+  // 备用入口按钮
+  function addBtn(){
+    if(document.getElementById('altBtn'))return;
+    var a=document.createElement('a');a.id='altBtn';
+    a.textContent='打不开？切换备用域名';
+    a.href='http://'+other+altPath;
+    a.style.cssText='position:fixed;right:12px;bottom:12px;z-index:99;background:#d4af37;color:#111;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.45)';
+    document.body.appendChild(a);
+  }
+  if(document.body)addBtn();else addEventListener('DOMContentLoaded',addBtn);
+  function probe(url,ms){
+    return new Promise(function(res){
+      var c=('AbortController' in window)?new AbortController():null;
+      var t=setTimeout(function(){if(c)c.abort();res(false)},ms||2500);
+      fetch(url,{method:'GET',mode:'no-cors',cache:'no-store',signal:c?c.signal:undefined})
+        .then(function(){clearTimeout(t);res(true)})
+        .catch(function(){clearTimeout(t);res(false)});
+    });
+  }
+  // http -> https 自动分配：证书可用才升级，不可用留在 http（不硬跳，避免打不开）
+  if(location.protocol==='http:'){
+    probe('https://'+here+path+'?__probe='+Date.now(),3000).then(function(ok){
+      if(ok)location.replace('https://'+here+path+location.search+location.hash);
+    });
+  }
+  // 主内容 8 秒没出来 -> 自动切备用域名（优先 https，探不通走 http）
+  setTimeout(function(){
+    var list=document.getElementById('list');
+    var stuck=list&&/加载中|加载失败/.test(list.textContent||'');
+    if(!stuck)return;
+    probe('https://'+other+altPath+'?__probe='+Date.now(),3000).then(function(ok){
+      location.replace((ok?'https://':'http://')+other+altPath);
+    });
+  },8000);
+  // https 下注册离线缓存，域名临时挂了也能打开已缓存页面
+  if(location.protocol==='https:'&&'serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  }
+})();
+</script>
 </body>
 </html>
