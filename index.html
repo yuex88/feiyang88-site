@@ -1,43 +1,43 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2048 小游戏</title>
+<title>feiyang88.cv · 历史上的今天</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;display:flex;flex-direction:column;align-items:center;padding:20px 12px;touch-action:none}
-h1{color:#d4af37;margin:6px 0;font-size:26px}.sub{color:#999;font-size:13px;margin-bottom:14px}
-.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}.score{background:#222;border:1px solid #333;border-radius:10px;padding:6px 16px;text-align:center}.score b{display:block;font-size:20px;color:#d4af37}.score span{font-size:11px;color:#999}
-button{background:#d4af37;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
-#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1c1c1c;padding:8px;border-radius:14px;width:min(92vw,420px);aspect-ratio:1}
-.cell{background:#262626;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(18px,6vw,30px);color:#eee}
-.c2{background:#3a3a2e}.c4{background:#4a4226}.c8{background:#8a6d1f}.c16{background:#a87b1e}.c32{background:#c07a1a}.c64{background:#d2691e}.c128{background:#b8860b}.c256{background:#cd853f}.c512{background:#daa520}.c1024{background:#ffd700;color:#111}.c2048{background:#ffe873;color:#111}
-#msg{height:24px;color:#d4af37;margin-top:12px;font-weight:600}.tip{color:#777;font-size:12px;margin-top:4px}
-
-/* 手机/PC 自适配 */
-@media(min-width:900px){#board{width:min(60vh,520px)}h1{font-size:32px}}
-@media(max-width:480px){body{padding:14px 8px}#board{width:min(96vw,420px);gap:6px;padding:6px}.bar{flex-wrap:wrap;justify-content:center}}
-</style></head><body>
-<h1>2048</h1>
-<div class="bar"><div class="score"><span>分数</span><b id="score">0</b></div><div class="score"><span>最高</span><b id="best">0</b></div><button onclick="init()">新游戏</button></div>
-<div id="board"></div><div id="msg"></div>
-<div class="tip">电脑：方向键 / WASD　手机：滑动屏幕</div>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;margin:0;padding:28px 16px;display:flex;justify-content:center}
+main{max-width:680px;width:100%}h1{color:#d4af37;margin:0 0 4px;font-size:28px}
+.sub{color:#999;font-size:13px;margin-bottom:20px}
+.ev{display:flex;gap:14px;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:12px;padding:12px;margin-bottom:10px;line-height:1.65;align-items:flex-start}
+.ev img{width:110px;height:110px;object-fit:cover;border-radius:8px;flex:0 0 110px;background:#222}
+.ph{width:110px;height:110px;flex:0 0 110px;border-radius:8px;background:linear-gradient(135deg,#3a2f10,#1c1c1c);color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.y{color:#d4af37;font-weight:700;margin-right:8px}
+.foot{color:#666;font-size:12px;margin-top:18px;text-align:center}
+img{max-width:100%}
+@media(min-width:900px){main{max-width:860px}h1{font-size:34px}.ev{padding:16px}}
+@media(max-width:480px){body{padding:18px 10px}h1{font-size:24px}.ev{gap:10px;padding:10px}.ev img,.ph{width:84px;height:84px;flex-basis:84px}}
+@media(max-width:360px){.ev{flex-direction:column}.ev img,.ph{width:100%;height:140px;flex-basis:auto}}
+</style></head><body><main>
+<h1>历史上的今天</h1>
+<div class="sub">feiyang88.cv · <span id="d"></span> · 每天自动更新</div>
+<div id="list">加载中…</div>
+<div class="foot">图文来源：维基百科 · 域名保活中</div>
 <script>
-let g,score,best=+localStorage.getItem('best2048')||0;
-const B=document.getElementById('board');
-function init(){g=Array(16).fill(0);score=0;document.getElementById('msg').textContent='';add();add();draw()}
-function add(){let e=g.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
-function draw(){B.innerHTML=g.map(v=>`<div class="cell ${v?'c'+Math.min(v,2048):''}">${v||''}</div>`).join('');
-document.getElementById('score').textContent=score;best=Math.max(best,score);localStorage.setItem('best2048',best);document.getElementById('best').textContent=best;
-if(g.includes(2048))document.getElementById('msg').textContent='🎉 达成 2048！可以继续冲更高';
-else if(!g.includes(0)&&![0,1,2,3].some(r=>[0,1,2].some(c=>g[r*4+c]==g[r*4+c+1]||g[c*4+r]==g[c*4+r+4])))document.getElementById('msg').textContent='游戏结束，点「新游戏」再来一局';}
-function slide(a){a=a.filter(v=>v);for(let i=0;i<a.length-1;i++)if(a[i]==a[i+1]){a[i]*=2;score+=a[i];a.splice(i+1,1)}while(a.length<4)a.push(0);return a}
-function move(dir){let old=g.join();let n=Array(16).fill(0);
-for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let idx=dir=='l'?i*4+j:dir=='r'?i*4+3-j:dir=='u'?j*4+i:(3-j)*4+i;line.push(g[idx])}
-line=slide(line);for(let j=0;j<4;j++){let idx=dir=='l'?i*4+j:dir=='r'?i*4+3-j:dir=='u'?j*4+i:(3-j)*4+i;n[idx]=line[j]}}
-g=n;if(g.join()!=old){add();draw()}}
-addEventListener('keydown',e=>{let k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'}[e.key];if(k){e.preventDefault();move(k)}});
-let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
-if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
-init();
-</script>
+const now=new Date(),m=String(now.getMonth()+1).padStart(2,'0'),dd=String(now.getDate()).padStart(2,'0');
+document.getElementById('d').textContent=now.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(evs){document.getElementById('list').innerHTML=evs.map(e=>
+ `<div class="ev">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>${e.y??''}</div>'">`:`<div class="ph">${e.y??''}</div>`}<div><span class="y">${e.y??''}年</span>${esc(e.t)}</div></div>`).join('')||'暂无数据'}
+function fromApi(j){return j.events.slice(0,10).map(e=>{
+  const p=(e.pages||[]).find(p=>(p.thumbnail||p.originalimage)&&!/年$/.test(p.title||''));
+  return{y:e.year,t:e.text,img:p?(p.thumbnail||p.originalimage).source:''}})}
+fetch('today.json?t='+m+dd).then(r=>r.json()).then(j=>{
+  if(j.events&&j.events.length){
+    render(j.events);
+    if(j.date===m+'-'+dd&&j.events.some(e=>!e.img))fetch(`https://zh.wikipedia.org/api/rest_v1/feed/onthisday/events/${m}/${dd}`)
+      .then(r=>r.json()).then(a=>render(fromApi(a))).catch(()=>{});
+  }else throw 0;
+}).catch(()=>fetch(`https://zh.wikipedia.org/api/rest_v1/feed/onthisday/events/${m}/${dd}`)
+  .then(r=>r.json()).then(j=>render(fromApi(j)))
+  .catch(()=>document.getElementById('list').textContent='加载失败，刷新试试'));
+</script></main>
 </body></html>
